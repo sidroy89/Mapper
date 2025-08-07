@@ -1,0 +1,38 @@
+{
+  "booking_reference_number": {
+    "description": "Unique reference number for the booking, common to both tables",
+    "dataType": "String"
+  },
+  "booking_type": {
+    "description": "Type of booking (e.g., EXPORT, IMPORT, etc.)",
+    "dataType": "String"
+  },
+  "origin_code": {
+    "description": "Code of the origin terminal for the booking",
+    "dataType": "String"
+  },
+  "destination_code": {
+    "description": "Code of the destination terminal for the booking",
+    "dataType": "String"
+  },
+  "status": {
+    "description": "Current status of the booking (e.g., Confirmed, Pending, Cancelled)",
+    "dataType": "String"
+  },
+  "supplier": {
+    "description": "Supplier associated with the booking",
+    "dataType": "String"
+  },
+  "customs_house_agent": {
+    "description": "Name of the customs house agent handling the booking",
+    "dataType": "String"
+  },
+  "consignee": {
+    "description": "Name of the consignee receiving the cargo",
+    "dataType": "String"
+  },
+  "booking_date": {
+    "description": "Date when the booking was created",
+    "dataType": "String"
+  }
+}

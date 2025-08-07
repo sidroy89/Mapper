@@ -1,0 +1,108 @@
+{
+  "databases": [
+    {
+      "name": "user_db",
+      "tables": [
+        {
+          "name": "users",
+          "columns": {
+            "user_id": {
+              "type": "uuid",
+              "primary_key": true,
+              "description": "Unique identifier for the user"
+            },
+            "name": {
+              "type": "text",
+              "description": "Full name of the user"
+            },
+            "email": {
+              "type": "text",
+              "description": "Email address of the user"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "order_db",
+      "tables": [
+        {
+          "name": "orders",
+          "columns": {
+            "order_id": {
+              "type": "uuid",
+              "primary_key": true,
+              "description": "Unique identifier for the order"
+            },
+            "user_id": {
+              "type": "uuid",
+              "description": "Reference to the user who placed the order"
+            },
+            "amount": {
+              "type": "float",
+              "description": "Total order amount"
+            },
+            "status": {
+              "type": "text",
+              "description": "Order status (e.g., pending, shipped)"
+            },
+            "metadata": {
+              "type": "jsonb",
+              "description": "Additional order information",
+              "fields": {
+                "payment_method": {
+                  "type": "text",
+                  "description": "Method of payment used"
+                },
+                "shipped_at": {
+                  "type": "timestamp",
+                  "description": "Shipment timestamp"
+                }
+              }
+            }
+          },
+          "relationships": [
+            {
+              "type": "many-to-one",
+              "source_column": "user_id",
+              "target_table": "user_db.users",
+              "target_column": "user_id",
+              "description": "Each order is placed by a user"
+            }
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": {
+            "item_id": {
+              "type": "uuid",
+              "primary_key": true,
+              "description": "Unique identifier for the order item"
+            },
+            "order_id": {
+              "type": "uuid",
+              "description": "Reference to the order this item belongs to"
+            },
+            "sku": {
+              "type": "text",
+              "description": "Product SKU"
+            },
+            "quantity": {
+              "type": "int",
+              "description": "Number of units for the SKU"
+            }
+          },
+          "relationships": [
+            {
+              "type": "many-to-one",
+              "source_column": "order_id",
+              "target_table": "order_db.orders",
+              "target_column": "order_id",
+              "description": "Each item belongs to an order"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "jobDetails": {
+    "job_order_number": {
+      "description": "Unique identifier for job in IMS system",
+      "dataType": "String",
+      "database": "ims_db",
+      "table": "jobs"
+    },
+    "tenant_id": {
+      "description": "Unique identifier for source system (eg IMS,eLogisol)",
+      "dataType": "String",
+      "database": "ims_db",
+      "table": "jobs"
+    },
+    "job_type": {
+      "description": "Type of job order (RAIL_IN, RAIL_OUT, FORWARDING, GATE_IN, etc.)",
+      "dataType": "String",
+      "database": "ims_db",
+      "table": "jobs"
+    },
+    "rake_info": {
+      "rake_name": {
+        "description": "Name of the rake assigned to the job",
+        "dataType": "String",
+        "database": "rail_db",
+        "table": "rakes"
+      },
+      "train_number": {
+        "description": "Train number associated with this rake",
+        "dataType": "String",
+        "database": "rail_db",
+        "table": "rakes"
+      },
+      "from_terminal": {
+        "description": "Terminal code where rake originated",
+        "dataType": "String",
+        "database": "rail_db",
+        "table": "rakes"
+      },
+      "to_terminal": {
+        "description": "Terminal code where rake will arrive",
+        "dataType": "String",
+        "database": "rail_db",
+        "table": "rakes"
+      }
+    },
+    "booking_info": {
+      "booking_reference_number": {
+        "description": "Unique reference for booking",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings",
+        "relationship": {
+          "type": "many-to-one",
+          "target_table": "booking_db.bookings",
+          "target_column": "booking_reference_number",
+          "source_column": "booking_reference_number",
+          "description": "Each job is associated with one booking"
+        }
+      },
+      "booking_type": {
+        "description": "Type of booking (EXPORT, IMPORT, etc.)",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "origin_code": {
+        "description": "Code of origin terminal",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "destination_code": {
+        "description": "Code of destination terminal",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "status": {
+        "description": "Status of booking",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "exporter": {
+        "description": "Name of exporter company",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "importer": {
+        "description": "Name of importer or importing company",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "supplier": {
+        "description": "Name of supplier business",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "forwarder": {
+        "description": "Name of forwarder agency",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings"
+      },
+      "customs_house_agent": {
+        "description": "Name of customs house agent who handles clearance",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings2"
+      },
+      "pod": {
+        "description": "Port of Discharge",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings2"
+      },
+      "consignee": {
+        "description": "name of the consignee",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings2"
+      },
+      "created_by": {
+        "description": "Username of person/ system which made the booking",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings2"
+      },
+      "updated_by": {
+        "description": "Username of person/system who last updated booking through IMS",
+        "dataType": "String",
+        "database": "booking_db",
+        "table": "bookings2"
+      },
+      "is_upload": {
+        "description": "Boolean flag if document upload is involved will always be FALSE for IMS",
+        "dataType": "Boolean",
+        "database": "booking_db",
+        "table": "bookings2"
+      },
+      "booking_date": {
+        "description": "Booking creation date",
+        "dataType": "DateTime",
+        "database": "booking_db",
+        "table": "bookings2"
+      }
+    }
+  },
+  "containers": [
+    {
+      "container_number": {
+        "description": "Unique container number in ISO 6346 format",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers",
+        "relationship": {
+          "type": "many-to-one",
+          "target_table": "container_db.containers",
+          "target_column": "container_number",
+          "source_column": "container_number",
+          "description": "Each entry refers to a registered container"
+        }
+      },
+      "container_id": {
+        "description": "IMS internal container ID",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "container_size": {
+        "description": "Size of container (20, 40)",
+        "dataType": "Integer",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "container_type": {
+        "description": "Container type code (DV, HC, etc.)",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "iso_code": {
+        "description": "4-digit ISO container code",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "laden_status": {
+        "description": "TRUE or FALSE if the container is Laden",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "status": {
+        "description": "Container status (e.g. LADEN, EMPTY)",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "current_location": {
+        "description": "Current Location of cargo",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "weight_uom": {
+        "description": "Unit of measurement of weight",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "tare_weight": {
+        "description": "Weight of empty container, without cargo",
+        "dataType": "Decimal",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "gross_weight": {
+        "description": "Gross weight including cargo",
+        "dataType": "Decimal",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "packages": {
+        "description": "Number of packages in container",
+        "dataType": "Integer",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "type_container": {
+        "description": "Type of container",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "hazardous": {
+        "description": "Boolean flag for hazardous cargo",
+        "dataType": "Boolean",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "scan_required": {
+        "description": "Boolean flag for whether scan is needed",
+        "dataType": "Boolean",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "smtp_number": {
+        "description": "SMTP number, import only",
+        "dataType": "String",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "smtp_date": {
+        "description": "SMTP issue date",
+        "dataType": "Date",
+        "database": "container_db",
+        "table": "containers"
+      },
+      "seals": [
+        {
+          "seal_type": {
+            "description": "Type of seal (AGENT, CUSTOMS, LINE)",
+            "dataType": "String",
+            "database": "container_db",
+            "table": "container_seals"
+          },
+          "seal_number": {
+            "description": "Alphanumeric seal number",
+            "dataType": "String",
+            "database": "container_db",
+            "table": "container_seals"
+          }
+        }
+      ]
+    }
+  ],
+  "commodities": [
+    {
+      "commodity_code": {
+        "description": "Unique code for commodity type",
+        "dataType": "String",
+        "database": "cargo_db",
+        "table": "commodities"
+      },
+      "commodity_description": {
+        "description": "Commodity description",
+        "dataType": "String",
+        "database": "cargo_db",
+        "table": "commodities"
+      }
+    }
+  ],
+  "shipping_lots": [
+    {
+      "shipping_reference_number": {
+        "description": "Unique shipping lot reference number",
+        "dataType": "String",
+        "database": "cargo_db",
+        "table": "shipping_lots"
+      },
+      "origin_code": {
+        "description": "Origin terminal code",
+        "dataType": "String",
+        "database": "cargo_db",
+        "table": "shipping_lots"
+      },
+      "destination_code": {
+        "description": "Destination terminal code",
+        "dataType": "String",
+        "database": "cargo_db",
+        "table": "shipping_lots"
+      },
+      "shipping_bill_date": {
+        "description": "Date of shipping bill",
+        "dataType": "Date",
+        "database": "cargo_db",
+        "table": "shipping_lots"
+      },
+      "cut_off_date": {
+        "description": "Cut-off date for loading",
+        "dataType": "Date",
+        "database": "cargo_db",
+        "table": "shipping_lots"
+      }
+    }
+  ],
+  "tracking_events": [
+    {
+      "event_code": {
+        "description": "IMS event type code",
+        "dataType": "String",
+        "database": "tracking_db",
+        "table": "tracking_events"
+      },
+      "event_time": {
+        "description": "Time of event occurrence",
+        "dataType": "DateTime",
+        "database": "tracking_db",
+        "table": "tracking_events"
+      },
+      "location": {
+        "description": "Terminal code of event occurrence",
+        "dataType": "String",
+        "database": "tracking_db",
+        "table": "tracking_events"
+      }
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "Order": {
+    "OrderHeader": {
+      "Mode": {
+        "description": "Mode of job order execution (NORMAL, URGENT, etc.)",
+        "dataType": "String"
+        // 7/10 — Clarify valid values list and expected use cases
+      },
+      "SourceSystem": {
+        "description": "System sending the order payload typically IMS",
+        "dataType": "String"
+        // 8/10 — Clear
+      },
+      "SourceInstance": {
+        "description": "Instance or environment identifier of source system",
+        "dataType": "String"
+        // 6/10 — Example values would help (e.g. TEST, PROD)
+      },
+      "SiteCode": {
+        "description": "Terminal or yard code for transaction site eg (CHS_NHAVA_SEVA)",
+        "dataType": "String"
+        // 7/10 — Confirm if UN/LOCODE or internal code
+      },
+      "JobOrder": {
+        "JobId": {
+          "description": "Unique identifier for the job order",
+          "dataType": "String"
+          // 8/10 — Clear
+        },
+        "JobType": {
+          "description": "Type of job will be one of the following options: IMP_FCL, EXPORT_BT, EMPTY_PICK, EXPORT_FCL, DOM_FDS, DOM_FS, REPO_EMPTY ",
+          "dataType": "String"
+          // 7/10 — Valid values list should be confirmed
+        },
+        "JobInfo": {
+          "description": "Additional job information",
+          "dataType": "String"
+          // 5/10 — Define expected structure or values
+        },
+        "JobValidity": {
+          "description": "Date and time until which the job order is valid (UTC format)",
+          "dataType": "DateTime"
+          // 8/10 — Clear
+        }
+      },
+    "OTMTransNum": {
+        "description": "Unique transaction number assigned by OTM system",
+        "dataType": "String"
+        // 6/10 — Confirm if mandatory, and format details (numeric, UUID etc.)
+     },
+    "EmptyDrop": {
+        "description": "Location code for where the empty container will be dropped",
+        "dataType": "String"
+        // 7/10 — Could confirm if it's a terminal code or depot code
+     },
+    "EmptyPick": {
+        "description": "Location code for where the empty container will be picked up",
+        "dataType": "String"
+        // 7/10 — Could confirm same as above
+    },
+    
+    "SourceLocation": {
+        "LocationID": {
+        "description": "Unique code for source location",
+        "dataType": "String"
+        // 8/10 — Clear
+        },
+        "LocationName": {
+        "description": "Name of the source location",
+        "dataType": "String"
+        // 6/10 — Confirm expected content (yard/terminal name?)
+        },
+        "LocationAddress": {
+        "description": "Address of the source location",
+        "dataType": "String"
+        // 7/10 — Would help to know if optional or required
+        },
+        "PostalCode": {
+        "description": "Postal code for source location",
+        "dataType": "String"
+        // 7/10 — Confirm format (numeric or alphanumeric)
+        },
+        "City": {
+        "description": "City of source location",
+        "dataType": "String"
+        // 8/10 — Clear
+        },
+        "State": {
+        "description": "State or region of source location",
+        "dataType": "String"
+        // 8/10 — Clear
+        },
+        "Country": {
+        "description": "Country code for source location",
+        "dataType": "String"
+        // 7/10 — Recommend specifying format (ISO 3166-1 alpha-2?)
+        },
+        "Latitude": {
+        "description": "Latitude of source location",
+        "dataType": "Decimal"
+        // 8/10 — Clear
+        },
+        "Longitude": {
+        "description": "Longitude of source location",
+        "dataType": "Decimal"
+        // 8/10 — Clear
+        }
+  },
+  "DestLocation": {
+    "LocationID": {
+      "description": "Unique code for destination location",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "LocationName": {
+      "description": "Name of the destination location",
+      "dataType": "String"
+      // 6/10 — Confirm expected content
+    },
+    "LocationAddress": {
+      "description": "Full address of the destination location",
+      "dataType": "String"
+      // 7/10 — Would be helpful to confirm if optional
+    },
+    "City": {
+      "description": "City of destination location",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "PostalCode": {
+      "description": "Postal code for destination location",
+      "dataType": "String"
+      // 7/10 — Confirm format
+    },
+    "Latitude": {
+      "description": "Latitude of destination location",
+      "dataType": "Decimal"
+      // 8/10 — Clear
+    },
+    "Longitude": {
+      "description": "Longitude of destination location",
+      "dataType": "Decimal"
+      // 8/10 — Clear
+    }
+  },
+  "PickUpDate": {
+        "description": "Date and time for container pickup (UTC)",
+        "dataType": "DateTime"
+        // 8/10 — Clear
+      },
+      "DeliveryDate": {
+        "description": "Scheduled delivery date and time (UTC)",
+        "dataType": "DateTime"
+        // 8/10 — Clear
+      },
+      "PlatformBookingNo": {
+        "description": "Booking reference number from external platform",
+        "dataType": "String"
+        // 7/10 — Clarify if optional or mandatory
+      },
+"Consignor": {
+    "Name": {
+      "description": "Name of the consignor company or party",
+      "dataType": "String"
+      // 7/10 — Clear, but check if this is from a master list or free text
+    },
+    "Address": {
+      "description": "Consignor's address",
+      "dataType": "String"
+      // 7/10 — Would help to confirm optionality
+    },
+    "PhoneNumber": {
+      "description": "Consignor's contact number",
+      "dataType": "String"
+      // 6/10 — Clarify format (with or without country code)
+    },
+    "EmailId": {
+      "description": "Consignor's email address",
+      "dataType": "String"
+      // 8/10 — Clear
+    }
+  },
+  "CHA": {
+    "Name": {
+      "description": "Name of the Custom House Agent (CHA)",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "Address": {
+      "description": "Address of the Custom House Agent",
+      "dataType": "String"
+      // 7/10 — Confirm optionality
+    },
+    "PhoneNumber": {
+      "description": "CHA's contact number",
+      "dataType": "String"
+      // 6/10 — Clarify format
+    },
+    "EmailId": {
+      "description": "CHA's email address",
+      "dataType": "String"
+      // 8/10 — Clear
+    }
+  },
+  "CargoesUser": {
+    "Name": {
+      "description": "Cargoes platform user name",
+      "dataType": "String"
+      // 7/10 — Is this an actual person or system? Worth confirming
+    },
+    "Address": {
+      "description": "Address for the Cargoes platform user",
+      "dataType": "String"
+      // 6/10 — Confirm typical use
+    },
+    "PhoneNumber": {
+      "description": "Cargoes user's phone number",
+      "dataType": "String"
+      // 6/10 — Confirm format
+    },
+    "EmailId": {
+      "description": "Cargoes user's email address",
+      "dataType": "String"
+      // 8/10 — Clear
+    }
+  },
+  "FactoryPerson": {
+    "Name": {
+      "description": "Name of the person at the factory responsible for container release",
+      "dataType": "String"
+      // 7/10 — Might need confirmation if it's mandatory
+    },
+    "Address": {
+      "description": "Address of the factory person",
+      "dataType": "String"
+      // 6/10 — Confirm optionality
+    },
+    "PhoneNumber": {
+      "description": "Factory contact number",
+      "dataType": "String"
+      // 6/10 — Confirm format
+    },
+    "EmailId": {
+      "description": "Factory person's email address",
+      "dataType": "String"
+      // 8/10 — Clear
+    }
+  },
+  "EndCustomer": {
+    "Name": {
+      "description": "Name of the final end customer",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "Address": {
+      "description": "Address of the end customer",
+      "dataType": "String"
+      // 7/10 — Confirm optionality
+    },
+    "PhoneNumber": {
+      "description": "End customer contact number",
+      "dataType": "String"
+      // 6/10 — Confirm format
+    },
+    "EmailId": {
+      "description": "End customer's email address",
+      "dataType": "String"
+      // 8/10 — Clear
+    }
+  },
+  "Consignee": {
+    "Name": {
+      "description": "Name of the consignee party",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "Address": {
+      "description": "Consignee's address",
+      "dataType": "String"
+      // 7/10 — Confirm optionality
+    },
+    "PhoneNumber": {
+      "description": "Consignee's contact number",
+      "dataType": "String"
+      // 6/10 — Confirm format
+    },
+    "EmailId": {
+      "description": "Consignee's email address",
+      "dataType": "String"
+      // 8/10 — Clear
+    }
+  },
+  "Entitites": {
+    "Customer": {
+      "description": "Customer account code or reference number",
+      "dataType": "String"
+      // 7/10 — Confirm if optional
+    },
+    "CustomerName": {
+      "description": "Name of the customer organization",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "BillTo": {
+      "description": "Bill-to party code",
+      "dataType": "String"
+      // 7/10 — Confirm code format
+    },
+    "Forwarder": {
+      "description": "Forwarder party code",
+      "dataType": "String"
+      // 7/10 — Confirm optionality
+    },
+    "Consignor": {
+      "description": "Consignor party code",
+      "dataType": "String"
+      // 7/10 — Confirm expected code structure
+    },
+    "Consignee": {
+      "description": "Consignee party code",
+      "dataType": "String"
+      // 7/10 — Confirm expected code structure
+    },
+    "EXT10": {
+      "description": "User-defined extension field 10",
+      "dataType": "String"
+      // 6/10 — Confirm expected use
+    },
+    "EXT11": {
+      "description": "User-defined extension field 11",
+      "dataType": "String"
+      // 6/10 — Confirm expected use
+    },
+    "EXT12": {
+      "description": "User-defined extension field 12",
+      "dataType": "String"
+      // 6/10 — Confirm expected use
+    },
+    "EXT13": {
+      "description": "User-defined extension field 13",
+      "dataType": "String"
+      // 6/10 — Confirm expected use
+    },
+    "EXT14": {
+      "description": "User-defined extension field 14",
+      "dataType": "String"
+      // 6/10 — Confirm expected use
+    },
+    "EXT15": {
+      "description": "User-defined extension field 15",
+      "dataType": "String"
+      // 6/10 — Confirm expected use
+    }
+  },
+      "Transporter": {
+        "description": "Transport company code or identifier",
+        "dataType": "String"
+        // 7/10 — Example values would help
+      },
+      "ReferenceNum": {
+        "IGMNum": {
+          "description": "Import General Manifest number",
+          "dataType": "String"
+          // 8/10 — Clear
+        },
+        "BOENum": {
+          "description": "Bill of Entry number",
+          "dataType": "String"
+          // 8/10 — Clear
+        },
+        "BLNum": {
+          "description": "Bill of Lading number",
+          "dataType": "String"
+          // 8/10 — Clear
+        },
+        "BookingNum": {
+          "description": "Internal or external booking number",
+          "dataType": "String"
+          // 7/10 — Clarify if internal/external
+        },
+        "BookingDate": {
+          "description": "Date of booking",
+          "dataType": "Date"
+          // 8/10 — Clear
+        },
+        "Vessel": {
+          "description": "Name of the vessel assigned to the shipment",
+          "dataType": "String"
+          // 8/10 — Clear
+        }
+      }
+    },
+    "ShipUnit": [
+  {
+    "OrderReleaseId": {
+      "description": "Unique reference to identify each shipment release",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "DocType": {
+      "description": "Document type (I for Import, E for Export)",
+      "dataType": "String"
+      // 7/10 — Confirm full value options
+    },
+    "ContainerId": {
+      "description": "Container identifier within the job order",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "ContainerNum": {
+      "description": "Unique container number",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "ContainerType": {
+      "description": "Container type code (ISO type)",
+      "dataType": "String"
+      // 7/10 — Confirm expected values (e.g. 4410, 20GP)
+    },
+    "ContainerType1": {
+      "description": "Container size in feet",
+      "dataType": "String"
+      // 7/10 — Confirm allowed values (20, 40, etc.)
+    },
+    "ContainerSize": {
+      "description": "Container size in feet (only present in some payloads)",
+      "dataType": "String"
+      // 7/10 — Clarify presence vs ContainerType1
+    },
+    "TareWeight": {
+      "description": "Tare weight of container in tons",
+      "dataType": "Decimal"
+      // 8/10 — Clear
+    },
+    "CargoWeight": {
+      "description": "Weight of cargo inside container in tons",
+      "dataType": "Decimal"
+      // 8/10 — Clear
+    },
+    "LineSealNo": {
+      "description": "Seal number placed by shipping line",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "CustomSealNo": {
+      "description": "Seal number applied by customs authorities",
+      "dataType": "String"
+      // 7/10 — Confirm if always numeric or alphanumeric
+    },
+    "CommodityCategory": {
+      "description": "Category of commodity inside container",
+      "dataType": "String"
+      // 7/10 — Examples of allowed categories would help
+    },
+    "Commodity": {
+      "description": "Specific commodity description",
+      "dataType": "String"
+      // 7/10 — Confirm if from a fixed list
+    },
+    "CommodityExempt": {
+      "description": "Whether commodity is exempt from customs clearance (Y/N)",
+      "dataType": "String"
+      // 7/10 — Clear
+    },
+    "Haz": {
+      "description": "Whether cargo is hazardous (Y/N)",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "ODC": {
+      "description": "Over Dimensional Cargo flag (Y/N)",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "Refer": {
+      "description": "Indicates if container is refrigerated (Y/N)",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "ECYReturn": {
+      "description": "Whether container returns to empty container yard after delivery (Y/N)",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "ScanReq": {
+      "description": "Whether container requires X-ray or physical scan (Y/N)",
+      "dataType": "String"
+      // 8/10 — Clear
+    },
+    "ScanType": {
+      "description": "Type of scan requested (D for dock scan, P for physical etc.)",
+      "dataType": "String"
+      // 7/10 — Confirm list of possible values
+    },
+    "LineAddtionalInfo": {
+      "Info1": {
+        "description": "User-defined additional information field 1",
+        "dataType": "String"
+        // 6/10 — Purpose needs clarification
+      },
+      "Info2": {
+        "description": "User-defined additional information field 2",
+        "dataType": "String"
+        // 6/10 — Purpose needs clarification
+      },
+      "Info3": {
+        "description": "User-defined additional information field 3",
+        "dataType": "String"
+        // 6/10 — Purpose needs clarification
+      },
+      "Info4": {
+        "description": "User-defined additional information field 4",
+        "dataType": "String"
+        // 6/10 — Purpose needs clarification
+      },
+      "Info5": {
+        "description": "User-defined additional information field 5",
+        "dataType": "String"
+        // 6/10 — Purpose needs clarification
+      }
+    }
+  }
+]
+  }
+}

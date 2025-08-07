@@ -1,0 +1,23 @@
+{
+  "JobOrderType": {
+    "description": "Type of job order executed in the rail system (e.g. RAIL_OUT or RAIL_IN) in case of ARRIVAL it will be RAIL_IN",
+    "dataType": "String"
+  },
+  "RakeName": {
+    "description": "Unique name of the rake assigned to this job, alphanumeric including some special characters",
+    "dataType": "String"
+  
+  },
+  "ToTerminal": {
+    "description": "Rail Code of terminal where rake will arrive: Alphabetical code for each rail terminal",
+    "dataType": "String"
+  },
+  "Containers": [
+    {
+      "container_no": {
+        "description": "Unique container number: inital 3 characters are alphabetical, then U then 7 digit numeric value",
+        "dataType": "String"
+      }
+    }
+  ]
+}

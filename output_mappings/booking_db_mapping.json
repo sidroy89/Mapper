@@ -1,0 +1,116 @@
+[
+  {
+    "external_field": "booking_reference_number",
+    "matched_ims_field": {
+      "column": "booking_reference_number",
+      "table": "bookings",
+      "description": "Unique reference for booking",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": {
+        "type": "many-to-one",
+        "target_table": "booking_db.bookings",
+        "target_column": "booking_reference_number",
+        "source_column": "booking_reference_number",
+        "description": "Each job is associated with one booking"
+      }
+    },
+    "similarity_score": 0.2350042760372162
+  },
+  {
+    "external_field": "booking_type",
+    "matched_ims_field": {
+      "column": "booking_type",
+      "table": "bookings",
+      "description": "Type of booking (EXPORT, IMPORT, etc.)",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.16515859961509705
+  },
+  {
+    "external_field": "origin_code",
+    "matched_ims_field": {
+      "column": "origin_code",
+      "table": "bookings",
+      "description": "Code of origin terminal",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.3037516474723816
+  },
+  {
+    "external_field": "destination_code",
+    "matched_ims_field": {
+      "column": "destination_code",
+      "table": "bookings",
+      "description": "Code of destination terminal",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.2688145935535431
+  },
+  {
+    "external_field": "status",
+    "matched_ims_field": {
+      "column": "status",
+      "table": "bookings",
+      "description": "Status of booking",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.5495629906654358
+  },
+  {
+    "external_field": "supplier",
+    "matched_ims_field": {
+      "column": "supplier",
+      "table": "bookings",
+      "description": "Name of supplier business",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.44233545660972595
+  },
+  {
+    "external_field": "customs_house_agent",
+    "matched_ims_field": {
+      "column": "customs_house_agent",
+      "table": "bookings2",
+      "description": "Name of customs house agent who handles clearance",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.41779178380966187
+  },
+  {
+    "external_field": "consignee",
+    "matched_ims_field": {
+      "column": "consignee",
+      "table": "bookings2",
+      "description": "name of the consignee",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.9207721948623657
+  },
+  {
+    "external_field": "booking_date",
+    "matched_ims_field": {
+      "column": "booking_date",
+      "table": "bookings2",
+      "description": "Booking creation date",
+      "data_type": "",
+      "database_name": "booking_db",
+      "relationship": null
+    },
+    "similarity_score": 0.3269418478012085
+  }
+]

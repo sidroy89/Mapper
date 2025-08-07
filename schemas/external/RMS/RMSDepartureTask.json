@@ -1,0 +1,22 @@
+{
+  "JobOrderType": {
+    "description": "Type of job order executed in the rail system (e.g. RAIL_OUT or RAIL_IN) in case of departure it will be RAIL_OUT",
+    "dataType": "String"
+  },
+  "RakeName": {
+    "description": "Name/code of the rake used for this departure",
+    "dataType": "String"
+  },
+  "FromTerminal": {
+    "description": "Terminal code where the rake is Originated",
+    "dataType": "String"
+  },
+  "Containers": [
+    {
+      "ContainerNo": {
+        "description": "Unique container number",
+        "dataType": "String"
+      }
+    }
+  ]
+}

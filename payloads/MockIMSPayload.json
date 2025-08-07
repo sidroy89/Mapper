@@ -1,0 +1,68 @@
+{
+  "jobDetails": {
+    "job_order_number": "IMS123456",
+    "job_type": "FORWARDING",
+    "rake_info": {
+      "rake_name": "Rake-X21",
+      "train_number": "TRN9001",
+      "from_terminal": "DEL",
+      "to_terminal": "NHAVA"
+    },
+    "booking_info": {
+      "booking_reference_number": "BRN56789",
+      "booking_type": "EXPORT",
+      "origin_code": "DEL",
+      "destination_code": "MUM",
+      "status": "BOOKED",
+      "exporter": "ABC Exports Ltd.",
+      "forwarder": "XYZ Logistics",
+      "pod": "JNP",
+      "booking_date": "2024-07-20T15:00:00Z"
+    }
+  },
+  "containers": [
+    {
+      "container_number": "CONT1234567",
+      "container_id": "CNT001",
+      "container_size": 40,
+      "container_type": "HC",
+      "iso_code": "22G1",
+      "status": "LADEN",
+      "tare_weight": 2300.5,
+      "gross_weight": 24500.0,
+      "packages": 50,
+      "hazardous": false,
+      "scan_required": false,
+      "smtp_number": "SMTP8999",
+      "smtp_date": "2024-07-15",
+      "seals": [
+        {
+          "seal_type": "AGENT_SEAL",
+          "seal_number": "SN12345"
+        }
+      ]
+    }
+  ],
+  "commodities": [
+    {
+      "commodity_code": "CARGO123",
+      "commodity_description": "Industrial machinery"
+    }
+  ],
+  "shipping_lots": [
+    {
+      "shipping_reference_number": "SHIP98765",
+      "origin_code": "DEL",
+      "destination_code": "MUM",
+      "shipping_bill_date": "2024-07-16",
+      "cut_off_date": "2024-07-18"
+    }
+  ],
+  "tracking_events": [
+    {
+      "event_code": "LOAD",
+      "event_time": "2024-07-20T18:30:00Z",
+      "location": "DEL"
+    }
+  ]
+}
