@@ -1,3 +1,5 @@
+Python 3.11.3
+
 TrAInsformer
 TrAInsformer is a developer-facing tool for automatic mapping and transformation function generation between internal and external data schemas. It leverages vector embeddings and LLMs to match fields, generate SQL queries, and produce Python transformation logic. TrAInsformer is designed to accelerate backend integration and data interoperability in logistics and enterprise systems.
 
